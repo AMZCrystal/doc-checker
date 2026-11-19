@@ -86,9 +86,9 @@
       <h2 id="step1-title">選擇您要查看的文件類型</h2>
 
       <div class="category">
-        <div class="category-title"><span class="num">1</span><span class="cat-label">身分證件</span><span style="color:#d13212; font-size:12px; font-weight:700; margin-left:8px;">⚠️ 目前不論公司或個人賣家，僅接受護照作為身分證件</span></div>
+        <div class="category-title"><span class="num">1</span><span class="cat-label">身分證件</span></div>
         <div class="doc-options">
-          <button class="doc-option" data-type="national_id" disabled style="opacity:0.4; cursor:not-allowed; text-decoration:line-through;">國民身分證（暫停受理）</button>
+          <button class="doc-option" data-type="national_id">國民身分證</button>
           <button class="doc-option" data-type="passport">護照</button>
         </div>
         <div class="req-box category-req" data-for="national_id,passport" style="display:none;"></div>
@@ -123,7 +123,7 @@
       </div>
 
       <div class="category">
-        <div class="category-title"><span class="num">5</span><span class="cat-label">銀行驗證文件</span><span class="cat-note">（銀行驗證用）</span></div>
+        <div class="category-title"><span class="num">5</span><span class="cat-label">銀行驗證文件</span><span class="cat-note">（銀行驗證用）</span><span class="cat-warn" data-zh="⚠️ 提醒：在賣家後台填寫的銀行戶名，必須與存摺封面上的名稱完全一致，可用中文填寫" data-en="⚠️ Reminder: The account holder name entered in Seller Central must exactly match the name on the passbook cover. Chinese is acceptable." style="color:#d13212; font-size:12px; font-weight:700; margin-left:8px;">⚠️ 提醒：在賣家後台填寫的銀行戶名，必須與存摺封面上的名稱完全一致，可用中文填寫</span></div>
         <div class="doc-options">
           <button class="doc-option" data-type="bank_passbook">銀行存摺封面</button>
           <button class="doc-option" data-type="bank_statement">銀行對帳單（銀行驗證）</button>
@@ -168,7 +168,6 @@
         name: '國民身分證',
         category: '身分證件',
         rules: [
-          '⚠️ 注意：目前個人賣家只能使用護照註冊亞馬遜帳戶，國民身分證僅適用於公司型態賣家',
           '須上傳正面及反面（兩面皆需）',
           '必須為彩色掃描，不接受黑白影印',
           '照片清晰可辨識，無反光、遮擋、裁切或模糊',
@@ -188,7 +187,6 @@
           '護照必須在有效期限內（未過期）',
           '照片清晰可辨識，四角完整',
           '姓名須與註冊帳戶一致',
-          '個人賣家目前僅接受護照作為身分驗證文件',
           '不接受螢幕截圖',
           '檔案格式：JPG、PNG 或 PDF',
           '單檔不超過 10MB'
@@ -750,7 +748,6 @@
         if (selectedType === 'passport') {
           docChecks.push({ s: 'warn', t: '⚠️ 請確認護照未過期', d: '護照到期日必須晚於今天。過期護照將不被接受。' });
           docChecks.push({ s: 'warn', t: '⚠️ 請確認護照已簽名', d: '護照簽名欄必須已簽名。未簽名的護照將導致驗證失敗，請在簽名欄親筆簽名後重新以彩色掃描方式上傳。' });
-          docChecks.push({ s: 'warn', t: '⚠️ 個人賣家注意', d: '個人賣家目前僅接受護照作為身分驗證文件，國民身分證不適用。' });
         }
         if (selectedType === 'national_id') {
           const hasMultiple = uploadedFiles.length >= 2;
@@ -826,8 +823,8 @@
 
 
     const docRequirements_en = {
-      national_id: { name: 'National ID Card', rules: ['\u26a0\ufe0f Note: Individual sellers can only use passport. National ID is for business-type sellers only.','Must upload both front and back sides','Must be a color scan, B&W not accepted','Clear and legible, no glare/obstruction/cropping','All four corners fully visible','Name must match registered account','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
-      passport: { name: 'Passport', rules: ['Must be ROC (Taiwan) passport data page (with photo)','Must be a color scan, B&W not accepted','Passport must be valid (not expired)','Clear and legible, all corners visible','Name must match registered account','Individual sellers: only passport accepted for ID verification','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
+      national_id: { name: 'National ID Card', rules: ['Must upload both front and back sides','Must be a color scan, B&W not accepted','Clear and legible, no glare/obstruction/cropping','All four corners fully visible','Name must match registered account','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
+      passport: { name: 'Passport', rules: ['Must be ROC (Taiwan) passport data page (with photo)','Must be a color scan, B&W not accepted','Passport must be valid (not expired)','Clear and legible, all corners visible','Name must match registered account','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
       company_setup: { name: 'Company Establishment Registration', rules: ['Must be latest version','Must be a color scan, B&W not accepted','Company name must match registered account','UBN (8 digits) clearly visible','Must have MOEA/local govt approval stamp','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
       company_change: { name: 'Company Change Registration', rules: ['Must be latest version','Must be a color scan, B&W not accepted','Company name must match registered account','UBN (8 digits) clearly visible','Must have MOEA/local govt approval stamp','Must be most recent change','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
       business_reg: { name: 'Business Reg. Approval + Transcript', rules: ['Must upload BOTH approval letter AND transcript','Must be a color scan, B&W not accepted','Business name must match registered account','UBN (8 digits) clearly visible','Must have local govt approval stamp','Status must be Active','Screenshots not accepted','Format: JPG, PNG or PDF','Max size: 10MB'] },
@@ -948,6 +945,10 @@
       document.querySelectorAll('.doc-option').forEach(btn => {
         const type = btn.dataset.type;
         if (t[type]) btn.textContent = t[type];
+      });
+
+      document.querySelectorAll('.cat-warn').forEach(el => {
+        el.textContent = currentLang === 'en' ? el.dataset.en : el.dataset.zh;
       });
       
       // Update preparation tips
